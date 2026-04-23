@@ -1,0 +1,187 @@
+@import url("https://rsms.me/inter/inter.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-ink-100 antialiased font-sans;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  /* Deep fjord base — easier on the eyes for long itinerary reading */
+  background-color: #003135;
+}
+
+@supports (font-variation-settings: normal) {
+  html {
+    font-family: "Inter var", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Tinted teal glass — minimal blur so scrolling stays smooth on mid devices */
+  .glass {
+    background: rgba(8, 50, 58, 0.72);
+    border: 1px solid rgba(175, 221, 229, 0.07);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .glass-strong {
+    background: rgba(14, 58, 64, 0.82);
+    border: 1px solid rgba(175, 221, 229, 0.11);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .hair {
+    border: 1px solid rgba(175, 221, 229, 0.08);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-gradient-sun {
+    /* Fjord sunset — rust fading through bright teal */
+    background: linear-gradient(115deg, #ebb2a1 0%, #c26648 30%, #964734 60%, #0fa4af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-dawn {
+    /* Pale ice through bright teal — cool morning over water */
+    background: linear-gradient(118deg, #afdde5 0%, #7fd0d7 45%, #0fa4af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-ink-50
+      bg-gradient-to-br from-sun-400 via-sun-500 to-sun-600
+      shadow-glow-sun hover:brightness-[1.08] active:scale-[0.98]
+      transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sun-400/70;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-ink-100/90
+      hover:text-ink-50 hover:bg-ink-200/[0.06] transition;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-ink-100
+      bg-ink-200/[0.05] hover:bg-ink-200/[0.10] hair transition;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+      text-ink-100 transition;
+    background: rgba(175, 221, 229, 0.055);
+    border: 1px solid rgba(175, 221, 229, 0.10);
+  }
+  .chip:hover {
+    background: rgba(175, 221, 229, 0.09);
+  }
+  .chip-active {
+    @apply !text-ice-500;
+    background: linear-gradient(90deg, rgba(15, 164, 175, 0.22), rgba(150, 71, 52, 0.18)) !important;
+    border-color: rgba(15, 164, 175, 0.42) !important;
+  }
+  .field {
+    @apply w-full px-4 py-3 rounded-2xl text-ink-50 placeholder:text-ink-400
+      focus:outline-none focus:border-tea-500/70 transition;
+    background: rgba(175, 221, 229, 0.04);
+    border: 1px solid rgba(175, 221, 229, 0.10);
+  }
+  .field:focus {
+    background: rgba(175, 221, 229, 0.07);
+  }
+  .card {
+    @apply glass rounded-3xl shadow-glow;
+  }
+  .kbd {
+    @apply inline-flex items-center justify-center px-1.5 h-5 text-[10px] font-medium
+      rounded-md text-ink-200;
+    background: rgba(175, 221, 229, 0.08);
+    border: 1px solid rgba(175, 221, 229, 0.11);
+  }
+}
+
+@layer utilities {
+  .bg-aurora {
+    /* Misty fjord: rust glow top-left, bright teal bottom-right, soft ice mid */
+    background:
+      radial-gradient(1400px 700px at 10% -10%, rgba(150, 71, 52, 0.24), transparent 60%),
+      radial-gradient(1100px 600px at 92% 110%, rgba(15, 164, 175, 0.22), transparent 60%),
+      radial-gradient(900px 500px at 65% 40%, rgba(175, 221, 229, 0.06), transparent 60%),
+      linear-gradient(180deg, #003135 0%, #001b1e 100%);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2.6s linear infinite;
+  }
+}
+
+/* Native <select> dropdown options (browser-rendered; can't use Tailwind) */
+select.field,
+select {
+  background-color: #003135;
+  color: #eaf6f8;
+}
+select.field option,
+select option,
+option {
+  background-color: #024950;
+  color: #eaf6f8;
+  padding: 8px;
+}
+select.field option:checked,
+select option:checked {
+  background: linear-gradient(#0fa4af, #0fa4af);
+  color: #003135;
+}
+
+/* Selection */
+::selection {
+  background: rgba(15, 164, 175, 0.4);
+  color: #eaf6f8;
+}
+
+/* Scrollbar — teal tinted */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(175, 221, 229, 0.10);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(175, 221, 229, 0.22);
+}
