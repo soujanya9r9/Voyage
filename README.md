@@ -1,4 +1,4 @@
-# Voyage — AI Travel Planner
+# Voyage — AI Travel Planner (Souj)
 
 An AI-native travel planning web app. Users describe a trip in natural language, and Voyage responds with **three full itineraries** (budget, balanced, luxury), **transport options** (cheapest, fastest, premium), **accommodation picks** (budget, comfort, luxury), and deep-links out to real booking vendors — all grounded against a validated real-world destination.
 
